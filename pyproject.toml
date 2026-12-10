@@ -62,6 +62,9 @@ source = "vcs"
 [tool.hatch.build.hooks.vcs]
 version-file = "src/donazopy/_version.py"
 
+[tool.hatch.build]
+exclude = ["AGENTS.md", "AGENTS.override.md", "CLAUDE.md", "CLAUDE.local.md", "GEMINI.md", "copilot-instructions.md"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/donazopy"]
 

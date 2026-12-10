@@ -6,6 +6,10 @@ The format follows Keep a Changelog, and this project uses git-tag-derived seman
 
 ## [Unreleased]
 
+### Security
+
+- Excluded agent instruction files from wheels and source distributions to keep session memory out of published packages.
+
 ### Changed — modernization pass: strict types, CI, and cleaner scaffolding
 
 - **mypy `--strict` is now clean** across all 31 source files. The tangled `plan_fix_records` fixer no longer reused `to_drop`/`ttl` names across mutually exclusive branches (a real footgun, not just a type nit); the NS and CNAME branches now own distinct, fully-typed locals. `doctor.py` gained a `Check` callable alias and precise `tuple[str, int, str, str, str]` annotations on its record-key sets; `registry.py` gained an `OperationalProvider` protocol so the shared factory table stops widening to `object`; `cli.py`'s domain-fallback now narrows `str | None` correctly. `python-fire` (no `py.typed`) is silenced via a scoped mypy override.
