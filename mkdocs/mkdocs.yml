@@ -1,18 +1,14 @@
 # this_file: mkdocs/mkdocs.yml
-
 site_name: donazopy
 site_description: A focused Python CLI for local DNS zone-file work and real, tested DNS-provider operations.
 site_url: https://github.com/twardoch/donazopy
 site_author: Adam Twardoch
 copyright: Copyright © 2025–2026 Adam Twardoch. Licensed under Apache-2.0.
-
 # Source Markdown lives in ../src_docs/md/; built HTML lands in ../docs/.
 # Paths are resolved relative to this mkdocs.yml file.
 docs_dir: ../src_docs/md/
 site_dir: ../docs/
-
 use_directory_urls: true
-
 theme:
   name: materialx
   features:
@@ -34,10 +30,8 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
-
 extra:
   generator: false
-
 nav:
   - Home: index.md
   - Installation: installation.md
@@ -49,7 +43,6 @@ nav:
   - Architecture: architecture.md
   - Contributing: contributing.md
   - Changelog: changelog.md
-
 markdown_extensions:
   - abbr
   - admonition
@@ -81,7 +74,6 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.tilde
-
 plugins:
   - search
   - include-markdown:
@@ -104,6 +96,5 @@ plugins:
           - architecture.md: Package layout, data flow, and the spec chapters.
           - contributing.md: Development workflow and contribution guidelines.
           - changelog.md: Release notes.
-
 extra_css:
   - css/extra.css

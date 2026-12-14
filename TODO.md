@@ -67,4 +67,3 @@ Initial v1 shipped under `[Unreleased]` in CHANGELOG. Follow-up tasks:
 - [ ] Add troubleshooting guide for API errors, validation failures, and delegation propagation delays.
 - [ ] Document `materialx` usage in developer tooling notes and confirm it is listed in the docs dependency group.
 - [ ] Keep `CHANGELOG.md` updated by moving verified-solved TODO items into `[Unreleased]` entries after each implementation loop.
-

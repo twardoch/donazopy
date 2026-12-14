@@ -2,7 +2,7 @@
 
 Concise forward plan for `donazopy`. Each phase maps to flat `- [ ]` items in `TODO.md`.
 
----
+______________________________________________________________________
 
 ## Phase 1 — Foundation hardening
 
@@ -12,7 +12,7 @@ Concise forward plan for `donazopy`. Each phase maps to flat `- [ ]` items in `T
 - Add a GitHub Actions workflow that runs Ruff, pytest (via Hatch), Pyright, and `hatch build` on every push.
 - Add a release checklist script that validates `hatch-vcs` version derivation from git tags before `publish.sh` is called.
 
----
+______________________________________________________________________
 
 ## Phase 2 — Zone file engine completeness
 
@@ -24,7 +24,7 @@ Concise forward plan for `donazopy`. Each phase maps to flat `- [ ]` items in `T
 - Comment-preserving round-trip mode if user-facing zone edits require it.
 - Explicit SOA serial update strategy for programmatically generated zone changes.
 
----
+______________________________________________________________________
 
 ## Phase 3 — Cloudflare write/sync workflows
 
@@ -35,7 +35,7 @@ Concise forward plan for `donazopy`. Each phase maps to flat `- [ ]` items in `T
 - Add mocked HTTP tests for all Cloudflare write paths.
 - Add opt-in live integration tests gated by `DONAZOPY_LIVE_TESTS=1` and a disposable Cloudflare test zone.
 
----
+______________________________________________________________________
 
 ## Phase 4 — Additional provider adapters
 
@@ -44,16 +44,16 @@ Concise forward plan for `donazopy`. Each phase maps to flat `- [ ]` items in `T
 Done: **GoDaddy** (DNS + real `assign_nameservers`), **IONOS** (DNS adapter; registrar delegation still pending the IONOS domains API), and **Joker.com DMAPI** (DNS + real `assign_nameservers`) are operational and appear in `donazopy providers`. Remaining priority order based on market share and API quality:
 
 1. **Namecheap** — domain/DNS adapter including real `assign_nameservers`.
-2. **AWS Route 53** — hosted-zone sync + document Route 53 Registrar delegation.
-3. **Google Cloud DNS** — hosted-zone sync; document Cloud Domains delegation limitations.
-4. **Azure DNS** — hosted-zone sync.
-5. **DNSimple, Gandi, Porkbun, Dynadot** — domain/DNS adapters.
-6. **Vercel, DigitalOcean, Hetzner, Linode, Vultr** — DNS-only adapters.
-7. **Hosting.com, Hostinger, Bluehost** — research API capabilities first; enable only if confirmed.
+1. **AWS Route 53** — hosted-zone sync + document Route 53 Registrar delegation.
+1. **Google Cloud DNS** — hosted-zone sync; document Cloud Domains delegation limitations.
+1. **Azure DNS** — hosted-zone sync.
+1. **DNSimple, Gandi, Porkbun, Dynadot** — domain/DNS adapters.
+1. **Vercel, DigitalOcean, Hetzner, Linode, Vultr** — DNS-only adapters.
+1. **Hosting.com, Hostinger, Bluehost** — research API capabilities first; enable only if confirmed.
 
 Every adapter requires mocked HTTP tests before live integration tests.
 
----
+______________________________________________________________________
 
 ## Phase 5 — Migration and sync workflows
 
@@ -65,7 +65,7 @@ Every adapter requires mocked HTTP tests before live integration tests.
 - Confirmation prompt for all CLI operations that can mutate live DNS.
 - Credential/token redaction in all log output.
 
----
+______________________________________________________________________
 
 ## Phase 6 — Type checker and test quality cleanup
 
@@ -74,7 +74,7 @@ Every adapter requires mocked HTTP tests before live integration tests.
 - Fix `FakeDNSProvider` / `FakeRegistrarProvider` in `tests/test_cli.py` to fully satisfy `DNSHostingProvider` / `RegistrarProvider` Protocols (currently produces pyright warnings about missing `spec` members).
 - Audit and wire or remove `pymdownx.snippets` partials; remove the extension from `mkdocs/mkdocs.yml` if unused.
 
----
+______________________________________________________________________
 
 ## Phase 7 — Documentation polish
 
@@ -86,7 +86,7 @@ Every adapter requires mocked HTTP tests before live integration tests.
 - Confirm `materialx` version and feature set in developer tooling notes; ensure it is listed correctly in the `docs` dependency group.
 - Keep `CHANGELOG.md` and `TODO.md` in sync after each implementation loop.
 
----
+______________________________________________________________________
 
 ## Architectural decisions (recorded)
 

@@ -1,4 +1,5 @@
 # Repository Guidelines
+
 <!-- this_file: AGENTS.md -->
 
 ## Project Structure & Module Organization
